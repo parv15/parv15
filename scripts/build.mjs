@@ -129,6 +129,39 @@ function stack() {
   write("stack.svg", svg(W, H, `Stack: ${rows.flatMap(r => r[1]).join(", ")}`, body));
 }
 
+// ---------- projects ----------
+function projects() {
+  const items = [
+    ["appointment-reminders", "Appointment reminders",
+      ["Booking portal and admin dashboard that texts a", "confirmation, schedules the reminder and handles", "C and R replies from the customer."],
+      ["Next.js", "TypeScript", "SQLite or Postgres", "Sent API"]],
+    ["order-updates", "Order and delivery updates",
+      ["Order dashboard and tracking page. Each update is", "sent with the channel left to Sent, which reroutes", "a failure and logs every attempt."],
+      ["Python", "FastAPI", "SQLAlchemy", "Sent API"]],
+    ["python-price-drop-alerts", "Price drop alerts",
+      ["Price and stock tracker that runs on GitHub Actions", "and sends an email when a price drops or an item", "comes back in stock."],
+      ["Python", "GitHub Actions", "Mailtrap"]],
+    ["express-email-otp-login", "Passwordless email login",
+      ["Login for Express with email one-time codes and", "magic links, with rate limiting and a SQLite store."],
+      ["TypeScript", "Express", "SQLite", "Mailtrap"]],
+  ];
+  for (const [repo, title, lines, tags] of items) {
+    const w = 582, h = 224;
+    let body = `<line x1="32" y1="30" x2="68" y2="30" stroke="${C.accent}" stroke-width="2"/>`
+      + text(32, 68, title, { cls: "m", size: 22 }) + text(w - 32, 68, repo, { size: 13, fill: C.faint, anchor: "end" });
+    lines.forEach((l, i) => { body += text(32, 100 + i * 23, l, { size: 15.5, fill: C.muted }); });
+    let x = 32;
+    for (const t of tags) {
+      const tw = t.length * 7.6 + 24;
+      body += `<rect x="${x}" y="170" width="${tw.toFixed(1)}" height="28" rx="14" fill="none" stroke="${C.line}"/>` + text(x + tw / 2, 189, t, { size: 13, fill: C.text, anchor: "middle" });
+      x += tw + 8;
+    }
+    body += `<path d="M${w - 44} 204 L${w - 32} 192 M${w - 42} 192 H${w - 32} V202" stroke="${C.accent}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -8)"/>`;
+    write(`project-${repo}.svg`, svg(w, h, `${title}: ${lines.join(" ")} Built with ${tags.join(", ")}.`, body));
+  }
+  write("projects-heading.svg", svg(W, 120, "Selected projects", heading("Selected projects", "Open source work, with the code and a README for each")));
+}
+
 // ---------- links ----------
 function links() {
   const items = [["github", "GitHub", "@parv15"], ["linkedin", "LinkedIn", "parv-mittal"], ["twitter", "Twitter", "@ParvMittal19"], ["instagram", "Instagram", "@parvmittal_15"]];
@@ -229,5 +262,5 @@ function stats(u) {
 }
 
 mkdirSync(OUT, { recursive: true });
-hero(); work(); stack(); links(); footer();
+hero(); work(); stack(); projects(); links(); footer();
 stats(await loadStats());
