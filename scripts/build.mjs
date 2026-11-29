@@ -1,172 +1,103 @@
-// Builds every image in assets/ for the profile README.
-// Fonts (Archivo, OFL) are embedded so the images look the same everywhere.
+// Builds the banner and the two stat cards in assets/ for the profile README.
 //
-//   node scripts/build.mjs            all images + live stats (needs GITHUB_TOKEN)
-//   MOCK=1 node scripts/build.mjs     sample stats, for previewing locally
-//   EMPTY=1 node scripts/build.mjs    stats placeholder shown before the first refresh
+//   GITHUB_TOKEN=... node scripts/build.mjs
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "assets");
 const USER = process.env.GH_USER || "parv15";
+const NAME = "Parv Mittal";
 
-// ---------- tokens ----------
-const C = {
-  bg: "#0F1720",        // deep blue-graphite surface
-  line: "#22303D",      // hairlines
-  lineSoft: "#1A2530",
-  text: "#EAF0F4",
-  muted: "#8B9AA7",
-  faint: "#5C6B78",
-  accent: "#9FE3D0",    // sea glass
-  heat: ["#17222C", "#1F4440", "#2F6B60", "#5BA894", "#9FE3D0"],
+const COLORS = {
+  TypeScript: "#3178c6", JavaScript: "#f1e05a", Python: "#3572A5", HTML: "#e34c26", CSS: "#563d7c",
+  "C++": "#f34b7d", Java: "#b07219", Rust: "#dea584", PLSQL: "#dad8d8", Shell: "#89e051", SCSS: "#c6538c",
+  "Jupyter Notebook": "#DA5B0B", C: "#555555", Go: "#00ADD8", PHP: "#4F5D95", Dockerfile: "#384d54",
 };
-const M = 64;           // left margin shared by every image
-const W = 1200;
 
-const font = n => readFileSync(join(ROOT, "scripts/fonts", `archivo-${n}.woff2`)).toString("base64");
-const STYLE = `<style>${[["AL", "light"], ["AM", "medium"], ["AT", "text"]]
-  .map(([f, n]) => `@font-face{font-family:${f};src:url(data:font/woff2;base64,${font(n)}) format('woff2')}`).join("")}
-.l{font-family:AL,Helvetica,Arial,sans-serif}.m{font-family:AM,Helvetica,Arial,sans-serif}.t{font-family:AT,Helvetica,Arial,sans-serif}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>`;
+const STYLE = `<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.title{fill:#58a6ff}.body{fill:#c9d1d9}.muted{fill:#8b949e}.line{stroke:#30363d}
+@media (prefers-color-scheme:light){.title{fill:#0969da}.body{fill:#1f2328}.muted{fill:#656d76}.line{stroke:#d0d7de}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>`;
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const svg = (w, h, label, body, defs = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">
-<defs>${STYLE}${defs}</defs>
-<rect width="${w}" height="${h}" rx="18" fill="${C.bg}"/>
-${body}
-</svg>`;
-const text = (x, y, s, { cls = "t", size = 16, fill = C.text, anchor = "start", ls = 0, extra = "" } = {}) =>
-  `<text x="${x}" y="${y}" class="${cls}" font-size="${size}" fill="${fill}"${anchor !== "start" ? ` text-anchor="${anchor}"` : ""}${ls ? ` letter-spacing="${ls}"` : ""}${extra}>${esc(s)}</text>`;
-const heading = (title, sub) => text(M, 72, title, { cls: "l", size: 34, ls: -.5 }) + (sub ? text(M, 102, sub, { size: 15, fill: C.muted }) : "");
-const rule = (x1, y, x2, color = C.line) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${color}"/>`;
-const write = (name, s) => { writeFileSync(join(OUT, name), s); console.log("wrote", name, (s.length / 1024).toFixed(1) + "kb"); };
+const svg = (w, h, label, body, extra = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">${STYLE}${extra}${body}</svg>\n`;
+const write = (name, s) => { writeFileSync(join(OUT, name), s); console.log("wrote", name); };
 
-// ---------- hero ----------
-function hero() {
-  const H = 520, cx = 905, cy = 250, R = 168;
-  const tools = ["search", "calendar", "docs", "chat", "CRM", "code"];
-  const cycle = 9, slot = 1 / tools.length;
-  let graph = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C.lineSoft}"/>
-<circle cx="${cx}" cy="${cy}" r="${R * .55}" fill="none" stroke="${C.lineSoft}" stroke-dasharray="2 6"/>`;
-  tools.forEach((name, i) => {
-    const a = (-90 + i * 60) * Math.PI / 180;
-    const x = +(cx + R * Math.cos(a)).toFixed(1), y = +(cy + R * Math.sin(a)).toFixed(1);
-    const s = +(i * slot).toFixed(4), mid = +(s + slot * .45).toFixed(4), e = +(s + slot * .9).toFixed(4);
-    const lx = +(cx + (R + 26) * Math.cos(a)).toFixed(1), ly = +(cy + (R + 26) * Math.sin(a) + 5).toFixed(1);
-    const anchor = Math.abs(Math.cos(a)) < .2 ? "middle" : Math.cos(a) > 0 ? "start" : "end";
-    graph += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${C.line}"/>
-<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${C.accent}" stroke-opacity="0" stroke-width="1.2">
-<animate attributeName="stroke-opacity" values="0;0;.55;.55;0;0" keyTimes="0;${s};${(s + .01).toFixed(4)};${e};${Math.min(1, e + .02).toFixed(4)};1" dur="${cycle}s" repeatCount="indefinite"/></line>
-<circle cx="${x}" cy="${y}" r="6" fill="${C.bg}" stroke="${C.faint}" stroke-width="1.3"/>
-<circle cx="${x}" cy="${y}" r="6" fill="${C.accent}" opacity="0">
-<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${mid};${(mid + .005).toFixed(4)};${e};${Math.min(1, e + .02).toFixed(4)};1" dur="${cycle}s" repeatCount="indefinite"/></circle>
-${text(lx, ly, name, { size: 14, fill: C.muted, anchor })}
-<circle r="3" fill="${C.accent}" opacity="0">
-<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${s};${(s + .005).toFixed(4)};${e};${Math.min(1, e + .005).toFixed(4)};1" dur="${cycle}s" repeatCount="indefinite"/>
-<animateMotion path="M${cx} ${cy} L${x} ${y} L${cx} ${cy}" dur="${cycle}s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;${s};${e};1" calcMode="linear"/></circle>`;
-  });
-  graph += `<circle cx="${cx}" cy="${cy}" r="40" fill="${C.accent}" fill-opacity=".08"/>
-<circle cx="${cx}" cy="${cy}" r="40" fill="none" stroke="${C.accent}" stroke-opacity=".6">
-<animate attributeName="r" values="40;46;40" dur="${cycle / tools.length}s" repeatCount="indefinite"/></circle>
-${text(cx, cy + 6, "agent", { cls: "m", size: 16, fill: C.text, anchor: "middle" })}`;
-
-  const reveal = (d) => ` opacity="0"><animate attributeName="opacity" to="1" begin="${d}s" dur=".9s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="0 12" to="0 0" begin="${d}s" dur=".9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/`;
-  const facts = [["Focus", "AI agents and MCP"], ["Works in", "TypeScript, Python, React"], ["Status", "Open to collaborate"]];
+function banner() {
+  const W = 1000, H = 260;
   const body = `
-${text(M, 74, "parv15", { cls: "m", size: 15, fill: C.muted })}
-<g${reveal(.1)}>${text(M - 6, 236, "Parv", { cls: "l", size: 128, ls: -3 })}</g>
-<g${reveal(.25)}>${text(M - 6, 360, "Mittal", { cls: "l", size: 128, ls: -3 })}</g>
-<g${reveal(.45)}>${text(M, 406, "Software engineer, product developer and AI agent engineer.", { size: 19, fill: C.muted })}</g>
-${rule(M, 444, 660)}
-${facts.map(([k, v], i) => text(M + i * 200, 474, k, { size: 13.5, fill: C.faint }) + text(M + i * 200, 496, v, { size: 15.5 })).join("")}
-${graph}`;
-  write("hero.svg", svg(W, H, "Parv Mittal — software engineer, product developer and AI agent engineer", body));
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="${W / 2 - 210}" x2="${W / 2 + 210}" y1="0" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset="0.5" stop-color="#a371f7"/><stop offset="1" stop-color="#3fb950"/></linearGradient></defs>
+<style>.name{font-weight:300;font-size:92px;letter-spacing:-2px}.hello{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px}.cursor{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}.bar{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s ease-out .2s forwards}@keyframes draw{to{stroke-dashoffset:0}}</style>
+<text class="hello muted" x="${W / 2}" y="62" text-anchor="middle">&gt; hello, world<tspan class="cursor title">_</tspan></text>
+<text class="name body" x="${W / 2}" y="158" text-anchor="middle">${NAME}</text>
+<line class="bar" x1="${W / 2 - 210}" y1="188" x2="${W / 2 + 210}" y2="188" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+<text class="muted" x="${W / 2}" y="228" text-anchor="middle" font-size="19">Product developer  ·  Full stack  ·  AI agents and APIs</text>`;
+  write("banner.svg", svg(W, H, `${NAME}: product developer, full stack and AI agents`, body));
 }
 
-// ---------- stats ----------
-const QUERY = `query($login:String!){user(login:$login){followers{totalCount}
-repositories(ownerAffiliations:OWNER,isFork:false,first:100,orderBy:{field:PUSHED_AT,direction:DESC}){totalCount nodes{stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
-contributionsCollection{totalCommitContributions totalPullRequestContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}`;
+const QUERY = `query($login:String!){user(login:$login){
+pullRequests{totalCount} issues{totalCount}
+repositoriesContributedTo(first:1,contributionTypes:[COMMIT,PULL_REQUEST,ISSUE,PULL_REQUEST_REVIEW]){totalCount}
+repositories(ownerAffiliations:OWNER,isFork:false,first:100){nodes{stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
+contributionsCollection{totalCommitContributions}}}`;
 
-let seed = 15;
-const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-function sample(empty) {
-  const weeks = [], start = Date.now() - 52 * 7 * 864e5;
-  for (let w = 0; w < 53; w++) weeks.push({ contributionDays: [...Array(7)].map((_, d) => {
-    const r = empty ? 0 : rand();
-    return { date: new Date(start + (w * 7 + d) * 864e5).toISOString().slice(0, 10), contributionCount: r < .35 ? 0 : Math.floor(r * r * 14) };
-  }) });
-  const L = (name, size) => ({ size, node: { name } });
-  return { empty, followers: { totalCount: 0 }, repositories: { totalCount: 0, nodes: empty ? [] : [
-    { stargazerCount: 0, languages: { edges: [L("TypeScript", 900), L("JavaScript", 500), L("Python", 600)] } },
-    { stargazerCount: 0, languages: { edges: [L("C++", 300), L("HTML", 200), L("CSS", 120)] } }] },
-    contributionsCollection: { totalCommitContributions: empty ? 0 : 640, totalPullRequestContributions: 0,
-      contributionCalendar: { totalContributions: weeks.flatMap(w => w.contributionDays).reduce((a, d) => a + d.contributionCount, 0), weeks } } };
-}
-
-async function loadStats() {
-  if (process.env.EMPTY) return sample(true);
-  if (process.env.MOCK) return sample(false);
+async function load() {
   const token = process.env.GITHUB_TOKEN;
-  if (!token) throw new Error("GITHUB_TOKEN is not set. Use MOCK=1 for a local preview.");
+  if (!token) throw new Error("GITHUB_TOKEN is not set.");
   const r = await fetch("https://api.github.com/graphql", { method: "POST",
     headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json", "User-Agent": "profile-build" },
     body: JSON.stringify({ query: QUERY, variables: { login: USER } }) });
   const j = await r.json();
   if (!r.ok || j.errors || !j.data?.user) throw new Error(`GitHub API ${r.status}: ${JSON.stringify(j.errors || j.message || j)}`);
-  console.log(`fetched stats for ${USER}: ${j.data.user.contributionsCollection.contributionCalendar.totalContributions} contributions`);
   return j.data.user;
 }
 
-function stats(u) {
-  const H = 430;
-  const cal = u.contributionsCollection.contributionCalendar;
-  const days = cal.weeks.flatMap(w => w.contributionDays);
-  let longest = 0, run = 0;
-  for (const d of days) { run = d.contributionCount ? run + 1 : 0; longest = Math.max(longest, run); }
-  let current = 0, i = days.length - 1;
-  if (i >= 0 && !days[i].contributionCount) i--;
-  for (; i >= 0 && days[i].contributionCount; i--) current++;
+const n = v => v.toLocaleString("en-US");
+
+function statsCard(u) {
+  const stars = u.repositories.nodes.reduce((a, r) => a + r.stargazerCount, 0);
+  const rows = [
+    ["Total stars earned", stars, "#e3b341"],
+    ["Total commits (last year)", u.contributionsCollection.totalCommitContributions, "#58a6ff"],
+    ["Total PRs", u.pullRequests.totalCount, "#a371f7"],
+    ["Total issues", u.issues.totalCount, "#f85149"],
+    ["Contributed to", u.repositoriesContributedTo.totalCount, "#3fb950"],
+  ];
+  let body = `<text class="title" x="25" y="35" font-size="18" font-weight="600">${NAME}'s GitHub Stats</text>`;
+  rows.forEach(([label, v, color], i) => {
+    const y = 72 + i * 26;
+    body += `<circle cx="32" cy="${y - 5}" r="5" fill="${color}"/><text class="body" x="50" y="${y}" font-size="14" font-weight="600">${label}:</text><text class="body" x="280" y="${y}" font-size="14" font-weight="700">${n(v)}</text>`;
+  });
+  write("stats.svg", svg(380, 200, `${NAME}'s GitHub stats`, body));
+}
+
+function langsCard(u) {
   const lang = new Map();
   for (const r of u.repositories.nodes) for (const e of r.languages.edges) lang.set(e.node.name, (lang.get(e.node.name) || 0) + e.size);
-  const langs = [...lang].sort((a, b) => b[1] - a[1]).slice(0, 5);
-  const lt = langs.reduce((a, [, v]) => a + v, 0) || 1;
-  const show = v => u.empty ? "—" : v.toLocaleString("en-US");
-
-  let body = heading("Activity", u.empty ? "Waiting for the first refresh from GitHub" : `From GitHub, updated ${new Date().toISOString().slice(0, 10)}`);
-  [[cal.totalContributions, "contributions this year"], [current, "day streak right now"], [longest, "day longest streak"], [u.contributionsCollection.totalCommitContributions, "commits this year"]]
-    .forEach(([v, label], k) => {
-      const x = M + k * 270;
-      body += text(x, 196, show(v), { cls: "l", size: 58, ls: -1.5 }) + text(x, 226, label, { size: 14.5, fill: C.muted });
-    });
-  body += rule(M, 262, W - M);
-
-  const gx = M, gy = 298, step = 12.4, cell = 9.4;
-  const max = Math.max(1, ...days.map(d => d.contributionCount));
-  cal.weeks.slice(-53).forEach((w, wi) => w.contributionDays.forEach(d => {
-    const dow = new Date(d.date + "T00:00:00Z").getUTCDay(), c = d.contributionCount;
-    const lvl = !c ? 0 : c / max < .25 ? 1 : c / max < .5 ? 2 : c / max < .8 ? 3 : 4;
-    body += `<rect x="${(gx + wi * step).toFixed(1)}" y="${(gy + dow * step).toFixed(1)}" width="${cell}" height="${cell}" rx="2.4" fill="${C.heat[lvl]}"/>`;
-  }));
-  body += text(gx, gy + 7 * step + 28, "The last 12 months", { size: 13.5, fill: C.faint });
-
-  const lx = 790, lw = W - M - lx;
-  body += text(lx, gy + 8, "Languages by code", { size: 13.5, fill: C.faint });
-  if (!langs.length) body += text(lx, gy + 40, "Appears after the first refresh", { size: 15, fill: C.muted });
-  langs.forEach(([n, v], k) => {
-    const y = gy + 32 + k * 21, pct = v / lt;
-    body += text(lx, y + 4, n, { size: 14, fill: C.text }) + text(W - M, y + 4, `${Math.round(pct * 100)}%`, { size: 14, fill: C.muted, anchor: "end" })
-      + `<rect x="${lx + 110}" y="${y - 2}" width="${lw - 160}" height="3" rx="1.5" fill="${C.heat[0]}"/><rect x="${lx + 110}" y="${y - 2}" width="${((lw - 160) * v / langs[0][1]).toFixed(1)}" height="3" rx="1.5" fill="${k ? C.heat[3] : C.accent}"/>`;
+  const top = [...lang].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const total = top.reduce((a, [, v]) => a + v, 0) || 1;
+  let body = `<text class="title" x="25" y="35" font-size="18" font-weight="600">Most Used Languages</text>`;
+  let x = 25;
+  const barW = 290;
+  top.forEach(([name, v], i) => {
+    const w = (v / total) * barW;
+    body += `<rect x="${x.toFixed(1)}" y="52" width="${w.toFixed(1)}" height="8" fill="${COLORS[name] || "#8b949e"}" ${i === 0 ? 'rx="4"' : ""}/>`;
+    x += w;
   });
-
-  mkdirSync(join(OUT, "generated"), { recursive: true });
-  write("generated/stats.svg", svg(W, H, `GitHub activity: ${cal.totalContributions} contributions this year, ${current} day current streak, ${longest} day longest streak`, body));
+  top.forEach(([name, v], i) => {
+    const cx = 25 + (i % 2) * 150, y = 90 + Math.floor(i / 2) * 26;
+    body += `<circle cx="${cx + 5}" cy="${y - 5}" r="5" fill="${COLORS[name] || "#8b949e"}"/><text class="body" x="${cx + 16}" y="${y}" font-size="12.5">${esc(name)}</text><text class="muted" x="${cx + 132}" y="${y}" font-size="12" text-anchor="end">${(v / total * 100).toFixed(1)}%</text>`;
+  });
+  write("top-langs.svg", svg(340, 200, "Most used languages", body));
 }
 
 mkdirSync(OUT, { recursive: true });
-hero();
-stats(await loadStats());
+banner();
+const user = await load();
+statsCard(user);
+langsCard(user);

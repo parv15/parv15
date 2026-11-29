@@ -1,12 +1,8 @@
 <p align="center">
-  <img src="./assets/hero.svg" alt="Banner" width="100%">
+  <img src="./assets/banner.svg" alt="Parv Mittal" width="100%">
 </p>
 
-<br>
-
-<h1 align="center">Hey, I'm Parv</h1>
-
-<h3 align="center">Full stack developer building AI agents that use real tools</h3>
+<h3 align="center">Building AI agents that use real tools</h3>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=C9D1D9&center=true&vCenter=true&width=700&height=60&lines=%3E+Turning+rough+specs+into+shipped+products;%3E+Connecting+AI+agents+to+real+tools;%3E+Python%2C+TypeScript+and+a+lot+of+APIs" alt="Typing SVG" />
@@ -51,11 +47,15 @@ I am open to working with other engineers on products, developer tools and autom
 ## My GitHub Stats: <img src='https://media1.giphy.com/media/du3J3cXyzhj75IOgvA/giphy.gif?cid=ecf05e47x2g034i9pzwtzzsd3xgg2w9nr94t4tflbbgo3008&rid=giphy.gif' width="23">
 
 <p align="center">
-  <img src="./assets/generated/stats.svg" width="100%">
+  <img src="./assets/stats.svg" alt="GitHub stats">
+  <img src="./assets/top-langs.svg" alt="Most used languages">
 </p>
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=parv15&theme=dark&hide_border=true&background=FFFFFF00">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-streak-stats.herokuapp.com/?user=parv15&theme=dark&hide_border=true&background=FFFFFF00">
+    <img src="https://github-readme-streak-stats.herokuapp.com/?user=parv15&theme=default&hide_border=true&background=FFFFFF00" alt="GitHub streak">
+  </picture>
 </p>
 
 <h2 align="center">⌘ Commit Activity</h2>
