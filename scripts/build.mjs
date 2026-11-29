@@ -87,100 +87,6 @@ ${graph}`;
   write("hero.svg", svg(W, H, "Parv Mittal — software engineer, product developer and AI agent engineer", body));
 }
 
-// ---------- what I do ----------
-function work() {
-  const H = 380;
-  const items = [
-    ["Full-stack apps", "Production web apps in React, Next.js, Node.js", "and Python, from the interface to the database."],
-    ["AI agents and MCP", "Agents that discover, authorize and call real", "tools through MCP servers and custom providers."],
-    ["Integrations", "Search, calendar, email, chat and CRM services", "wired into pipelines that keep working."],
-    ["Product engineering", "Requirements and designs turned into software", "that ships and holds up in production."],
-  ];
-  let body = heading("What I do");
-  items.forEach(([t, a, b], i) => {
-    const x = M + (i % 2) * 556, y = 150 + Math.floor(i / 2) * 116;
-    body += rule(x, y, x + 500) + `<line x1="${x}" y1="${y}" x2="${x + 36}" y2="${y}" stroke="${C.accent}" stroke-width="2"/>`
-      + text(x, y + 38, t, { cls: "m", size: 20 }) + text(x, y + 66, a, { size: 15.5, fill: C.muted }) + text(x, y + 88, b, { size: 15.5, fill: C.muted });
-  });
-  write("work.svg", svg(W, H, "What I do: full-stack apps, AI agents and MCP, integrations, product engineering", body));
-}
-
-// ---------- stack ----------
-function stack() {
-  const rows = [
-    ["Languages", ["TypeScript", "JavaScript", "Python", "C++", "HTML", "CSS"]],
-    ["Frontend", ["React", "Next.js", "Redux", "Tailwind", "Bootstrap"]],
-    ["Backend", ["Node.js", "Express", "FastAPI", "REST APIs"]],
-    ["Data", ["MongoDB", "MySQL", "Redis"]],
-    ["Shipping", ["Docker", "Git", "GitHub", "Vercel", "Netlify"]],
-    ["Agents", ["MCP", "OAuth", "Tool calling", "API integrations"]],
-  ];
-  const daily = new Set(["TypeScript", "Python", "React", "Next.js", "Node.js", "MCP"]);
-  const H = 150 + rows.length * 46 + 36;
-  let body = heading("Stack", "Highlighted: what I reach for every day");
-  rows.forEach(([cat, items], r) => {
-    const y = 160 + r * 46;
-    body += rule(M, y - 26, W - M, C.lineSoft) + text(M, y, cat, { size: 15, fill: C.faint });
-    items.forEach((it, i) => {
-      const x = M + 196 + i * 152, on = daily.has(it);
-      body += (on ? `<circle cx="${x - 12}" cy="${y - 5}" r="3" fill="${C.accent}"/>` : "") + text(x, y, it, { size: 16.5, fill: on ? C.text : C.muted });
-    });
-  });
-  write("stack.svg", svg(W, H, `Stack: ${rows.flatMap(r => r[1]).join(", ")}`, body));
-}
-
-// ---------- projects ----------
-function projects() {
-  const items = [
-    ["appointment-reminders", "Appointment reminders",
-      ["Booking portal and admin dashboard that texts a", "confirmation, schedules the reminder and handles", "C and R replies from the customer."],
-      ["Next.js", "TypeScript", "SQLite or Postgres", "Sent API"]],
-    ["order-updates", "Order and delivery updates",
-      ["Order dashboard and tracking page. Each update is", "sent with the channel left to Sent, which reroutes", "a failure and logs every attempt."],
-      ["Python", "FastAPI", "SQLAlchemy", "Sent API"]],
-    ["python-price-drop-alerts", "Price drop alerts",
-      ["Price and stock tracker that runs on GitHub Actions", "and sends an email when a price drops or an item", "comes back in stock."],
-      ["Python", "GitHub Actions", "Mailtrap"]],
-    ["express-email-otp-login", "Passwordless email login",
-      ["Login for Express with email one-time codes and", "magic links, with rate limiting and a SQLite store."],
-      ["TypeScript", "Express", "SQLite", "Mailtrap"]],
-  ];
-  for (const [repo, title, lines, tags] of items) {
-    const w = 582, h = 224;
-    let body = `<line x1="32" y1="30" x2="68" y2="30" stroke="${C.accent}" stroke-width="2"/>`
-      + text(32, 68, title, { cls: "m", size: 22 }) + text(w - 32, 68, repo, { size: 13, fill: C.faint, anchor: "end" });
-    lines.forEach((l, i) => { body += text(32, 100 + i * 23, l, { size: 15.5, fill: C.muted }); });
-    let x = 32;
-    for (const t of tags) {
-      const tw = t.length * 7.6 + 24;
-      body += `<rect x="${x}" y="170" width="${tw.toFixed(1)}" height="28" rx="14" fill="none" stroke="${C.line}"/>` + text(x + tw / 2, 189, t, { size: 13, fill: C.text, anchor: "middle" });
-      x += tw + 8;
-    }
-    body += `<path d="M${w - 44} 204 L${w - 32} 192 M${w - 42} 192 H${w - 32} V202" stroke="${C.accent}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -8)"/>`;
-    write(`project-${repo}.svg`, svg(w, h, `${title}: ${lines.join(" ")} Built with ${tags.join(", ")}.`, body));
-  }
-  write("projects-heading.svg", svg(W, 120, "Selected projects", heading("Selected projects", "Open source work, with the code and a README for each")));
-}
-
-// ---------- links ----------
-function links() {
-  const items = [["github", "GitHub", "@parv15"], ["linkedin", "LinkedIn", "parv-mittal"], ["twitter", "Twitter", "@ParvMittal19"], ["instagram", "Instagram", "@parvmittal_15"]];
-  for (const [id, name, handle] of items) {
-    const w = 282, h = 76;
-    const body = text(26, 34, name, { cls: "m", size: 17 }) + text(26, 56, handle, { size: 14, fill: C.muted })
-      + `<circle cx="${w - 30}" cy="38" r="13" fill="none" stroke="${C.line}"/><path d="M${w - 34} 42 L${w - 26} 34 M${w - 32} 34 H${w - 26} V40" stroke="${C.accent}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-    write(`link-${id}.svg`, svg(w, h, `${name} ${handle}`, body));
-  }
-}
-
-// ---------- footer ----------
-function footer() {
-  const H = 84;
-  const body = text(M, 50, "Building, learning and shipping, one project at a time.", { size: 16, fill: C.muted })
-    + text(W - M, 50, "parv15", { cls: "m", size: 15, fill: C.faint, anchor: "end" });
-  write("footer.svg", svg(W, H, "Building, learning and shipping, one project at a time", body));
-}
-
 // ---------- stats ----------
 const QUERY = `query($login:String!){user(login:$login){followers{totalCount}
 repositories(ownerAffiliations:OWNER,isFork:false,first:100,orderBy:{field:PUSHED_AT,direction:DESC}){totalCount nodes{stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
@@ -262,5 +168,5 @@ function stats(u) {
 }
 
 mkdirSync(OUT, { recursive: true });
-hero(); work(); stack(); projects(); links(); footer();
+hero();
 stats(await loadStats());
