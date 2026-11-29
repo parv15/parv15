@@ -71,9 +71,9 @@ function statsCard(u) {
   let body = `<text class="title" x="25" y="35" font-size="18" font-weight="600">${NAME}'s GitHub Stats</text>`;
   rows.forEach(([label, v, color], i) => {
     const y = 72 + i * 26;
-    body += `<circle cx="32" cy="${y - 5}" r="5" fill="${color}"/><text class="body" x="50" y="${y}" font-size="14" font-weight="600">${label}:</text><text class="body" x="280" y="${y}" font-size="14" font-weight="700">${n(v)}</text>`;
+    body += `<circle cx="32" cy="${y - 5}" r="5" fill="${color}"/><text class="body" x="50" y="${y}" font-size="14" font-weight="600">${label}:</text><text class="body" x="262" y="${y}" font-size="14" font-weight="700">${n(v)}</text>`;
   });
-  write("stats.svg", svg(380, 200, `${NAME}'s GitHub stats`, body));
+  write("stats.svg", svg(320, 200, `${NAME}'s GitHub stats`, body));
 }
 
 function langsCard(u) {
@@ -83,17 +83,17 @@ function langsCard(u) {
   const total = top.reduce((a, [, v]) => a + v, 0) || 1;
   let body = `<text class="title" x="25" y="35" font-size="18" font-weight="600">Most Used Languages</text>`;
   let x = 25;
-  const barW = 290;
+  const barW = 280;
   top.forEach(([name, v], i) => {
     const w = (v / total) * barW;
     body += `<rect x="${x.toFixed(1)}" y="52" width="${w.toFixed(1)}" height="8" fill="${COLORS[name] || "#8b949e"}" ${i === 0 ? 'rx="4"' : ""}/>`;
     x += w;
   });
   top.forEach(([name, v], i) => {
-    const cx = 25 + (i % 2) * 150, y = 90 + Math.floor(i / 2) * 26;
-    body += `<circle cx="${cx + 5}" cy="${y - 5}" r="5" fill="${COLORS[name] || "#8b949e"}"/><text class="body" x="${cx + 16}" y="${y}" font-size="12.5">${esc(name)}</text><text class="muted" x="${cx + 132}" y="${y}" font-size="12" text-anchor="end">${(v / total * 100).toFixed(1)}%</text>`;
+    const cx = 25 + (i % 2) * 145, y = 90 + Math.floor(i / 2) * 26;
+    body += `<circle cx="${cx + 5}" cy="${y - 5}" r="5" fill="${COLORS[name] || "#8b949e"}"/><text class="body" x="${cx + 16}" y="${y}" font-size="12.5">${esc(name)}</text><text class="muted" x="${cx + 128}" y="${y}" font-size="12" text-anchor="end">${(v / total * 100).toFixed(1)}%</text>`;
   });
-  write("top-langs.svg", svg(340, 200, "Most used languages", body));
+  write("top-langs.svg", svg(325, 200, "Most used languages", body));
 }
 
 mkdirSync(OUT, { recursive: true });

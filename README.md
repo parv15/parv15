@@ -47,8 +47,8 @@ I am open to working with other engineers on products, developer tools and autom
 ## My GitHub Stats: <img src='https://media1.giphy.com/media/du3J3cXyzhj75IOgvA/giphy.gif?cid=ecf05e47x2g034i9pzwtzzsd3xgg2w9nr94t4tflbbgo3008&rid=giphy.gif' width="23">
 
 <p align="center">
-  <img src="./assets/stats.svg" width="48%" alt="GitHub stats">
-  <img src="./assets/top-langs.svg" width="48%" alt="Most used languages">
+  <img src="./assets/stats.svg" alt="GitHub stats">
+  <img src="./assets/top-langs.svg" alt="Most used languages">
 </p>
 
 <p align="center">
