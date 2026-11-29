@@ -16,9 +16,9 @@
 
 I am **Parv Mittal**, a full stack developer who likes taking an idea from a rough spec to something people use.
 
-I started as a frontend developer intern at Airtel Digital and a full stack developer intern at Adazilla Solutions. These days most of my work is about connecting AI agents and messaging APIs to real tools: finding out what a tool can do, getting the right authorization, calling it correctly and turning the result into something useful.
+I work at Infrasity as a product developer. There I have built websites and open-source repositories for several companies, and most of my recent work is connecting AI agents and APIs to real tools. I started as a frontend developer intern at Airtel Digital and a full stack developer intern at Adazilla Solutions.
 
-I am currently building open-source examples on the Sent messaging API, and I am open to working with other engineers on products, developer tools and automation.
+I am open to working with other engineers on products, developer tools and automation.
 
 <h2 align="center">Connect</h2>
 
@@ -47,15 +47,6 @@ I am currently building open-source examples on the Sent messaging API, and I am
 </p>
 
 [![Readme Quotes](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark)](https://github.com/piyushsuthar/github-readme-quotes)
-
-<h2 align="center">Featured Projects</h2>
-
-| Project | What it does | Built with |
-| --- | --- | --- |
-| [appointment-reminders](https://github.com/parv15/appointment-reminders) | Booking portal and admin dashboard that texts a confirmation, schedules the reminder and handles C and R replies. | Next.js, TypeScript, SQLite or Postgres, Sent API |
-| [order-updates](https://github.com/parv15/order-updates) | Order dashboard and tracking page where each update is sent with the channel left to Sent, which reroutes a failure and logs every attempt. | Python, FastAPI, SQLAlchemy, Sent API |
-| [python-price-drop-alerts](https://github.com/parv15/python-price-drop-alerts) | Price and stock tracker on GitHub Actions that emails an alert when a price drops or an item returns. | Python, GitHub Actions, Mailtrap |
-| [express-email-otp-login](https://github.com/parv15/express-email-otp-login) | Passwordless login for Express with email one-time codes and magic links. | TypeScript, Express, SQLite, Mailtrap |
 
 ## My GitHub Stats: <img src='https://media1.giphy.com/media/du3J3cXyzhj75IOgvA/giphy.gif?cid=ecf05e47x2g034i9pzwtzzsd3xgg2w9nr94t4tflbbgo3008&rid=giphy.gif' width="23">
 
