@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero.svg" alt="Two pixel hands reaching toward a retro PARV.EXE window that types hello, world" width="100%">
+  <img src="./assets/hero.svg" alt="Two dithered hands from Michelangelo's Creation of Adam reaching toward each other beneath a PARV.EXE window that types hello, world, with a spark where the fingertips meet" width="100%">
 </p>
 
 <h1 align="center">Hi 👋, I'm Parv Mittal</h1>
