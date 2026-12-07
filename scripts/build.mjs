@@ -1,4 +1,4 @@
-// Builds the two stat cards in assets/ for the profile README. The animated hero, assets/hero.svg, is a fixed file and is not built here.
+// Builds the two stat cards in assets/ for the profile README. The animated hero, assets/hero-bw.svg, is a fixed file and is not built here.
 //
 //   GITHUB_TOKEN=... node scripts/build.mjs
 
