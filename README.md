@@ -2,8 +2,6 @@
   <img src="./assets/banner.svg" alt="Parv Mittal" width="100%">
 </p>
 
-<h3 align="center">Building AI agents that use real tools</h3>
-
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=C9D1D9&center=true&vCenter=true&width=700&height=44&lines=%3E+Turning+rough+specs+into+shipped+products;%3E+Connecting+AI+agents+to+real+tools;%3E+Python%2C+TypeScript+and+a+lot+of+APIs" alt="Turning rough specs into shipped products. Connecting AI agents to real tools. Python, TypeScript and a lot of APIs." />
 </p>
