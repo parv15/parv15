@@ -7,7 +7,10 @@
 <h3 align="center">Full Stack Developer</h3>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=C9D1D9&center=true&vCenter=true&width=700&height=60&lines=%3E+Turning+rough+specs+into+shipped+products;%3E+Connecting+AI+agents+to+real+tools;%3E+Python%2C+TypeScript+and+a+lot+of+APIs" alt="Turning rough specs into shipped products. Connecting AI agents to real tools. Python, TypeScript and a lot of APIs." />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=C9D1D9&center=true&vCenter=true&width=700&height=60&lines=%3E+Turning+rough+specs+into+shipped+products;%3E+Connecting+AI+agents+to+real+tools;%3E+Python%2C+TypeScript+and+a+lot+of+APIs">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1200&color=1F2328&center=true&vCenter=true&width=700&height=60&lines=%3E+Turning+rough+specs+into+shipped+products;%3E+Connecting+AI+agents+to+real+tools;%3E+Python%2C+TypeScript+and+a+lot+of+APIs" alt="Turning rough specs into shipped products. Connecting AI agents to real tools. Python, TypeScript and a lot of APIs." />
+  </picture>
 </p>
 
 <p align="center">
